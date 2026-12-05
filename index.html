@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Sticktopia 2.3.1 — Biển Lớn & Hải Đăng</title>
+  <meta name="theme-color" content="#2f889e" />
+  <meta name="description" content="Sticktopia 2.3 — Biển Lớn & Hải Đăng: chèo bè & thuyền ra 3 đảo ngoài khơi, thủy triều lối cát, phục hưng hải đăng 5 mốc, câu 16 loài cá biển cân nặng kg cùng người que 2D trong thế giới 3D sơn tay." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./assets/style.23e9044594.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='42' r='32' fill='%23fffdfb' stroke='%23241726' stroke-width='8'/><circle cx='40' cy='38' r='4' fill='%23241726'/><circle cx='60' cy='38' r='4' fill='%23241726'/><path d='M38 54 Q50 64 62 54' stroke='%23241726' stroke-width='5' fill='none' stroke-linecap='round'/></svg>" />
+  </head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ======================= TITLE SCREEN ======================= -->
+  <div id="title-screen" class="screen-overlay">
+    <div class="title-card">
+      <div class="title-badge">PHIÊN BẢN 2.3.1 • BIỂN LỚN &amp; HẢI ĐĂNG</div>
+      <h1 class="game-logo">STICKTOPIA</h1>
+      <p class="game-sub">Biển Lớn &amp; Hải Đăng • Bè &amp; thuyền ra khơi • Thủy triều &amp; 3 hòn đảo • Câu cá đo kg &amp; kỹ năng cần</p>
+      <div class="title-preview"><canvas id="title-canvas" width="300" height="300"></canvas></div>
+      <div class="title-buttons">
+        <button id="btn-continue" class="btn btn-primary btn-big">▶ Chơi tiếp</button>
+        <button id="btn-new" class="btn btn-secondary btn-big">✦ Cuộc phiêu lưu mới</button>
+      </div>
+      <p id="title-save-warn" class="hidden" style="max-width:340px;margin:8px auto 0;padding:8px 12px;border-radius:10px;background:rgba(225,29,72,.18);border:1px solid rgba(248,113,113,.55);color:#ffe4e6;font-size:12.5px;line-height:1.45">🛡️ Phát hiện file lưu bị chỉnh sửa hoặc hỏng (sai mã kiểm tra). Bản gốc được giữ an toàn — bạn có thể nhập lại file sao lưu hợp lệ hoặc bắt đầu cuộc phiêu lưu mới.</p>
+      <div class="controls-hint">
+        <div><b>WASD / Mũi tên</b> Di chuyển</div>
+        <div><b>E</b> Tương tác</div>
+        <div><b>Space</b> Nhảy (nhảy từ bờ/cầu tàu xuống biển để bơi) • <b>Shift</b> Chạy</div>
+        <div><b>Kéo chuột</b> Xoay góc • <b>Tab</b> Túi đồ</div>
+        <div><b>Câu cá:</b> Nhấn giữ E ném • E giật khi cắn • <b>Space</b> giật đối kháng • <b>Q</b> kỹ năng cần</div>
+        <div><b>G</b> Gara / Bến thuyền • <b>H</b> Bóp còi • <b>M</b> Bản đồ • <b>B</b> Trang trí</div>
+        <div><b>Z X C V</b> Biểu cảm • <b>P</b> Chụp ảnh</div>
+      </div>
+      <p class="credit-line">Kỹ thuật đồ họa tham khảo từ <i>claude-animated-shorts</i> (MIT) • Tự động lưu trên trình duyệt</p>
+    </div>
+  </div>
+
+  <!-- ======================= HUD ======================= -->
+  <div id="hud" class="hidden">
+    <!-- Top-left status -->
+    <div class="hud-top-left">
+      <div class="panel status-panel">
+        <div class="level-badge" id="hud-level">1</div>
+        <div class="status-col">
+          <div class="xp-bar"><div id="hud-xp-fill"></div></div>
+          <div class="energy-bar" title="Năng lượng ⚡ — đào mỏ/tưới cây tiêu hao; ăn món nấu hoặc ngủ để hồi">
+            <span>⚡</span><div class="energy-track"><div id="hud-energy-fill"></div></div><b id="hud-energy-num">100</b>
+          </div>
+          <div class="coin-row"><span class="coin-icon">🪙</span><span id="hud-coins">0</span></div>
+        </div>
+      </div>
+      <div class="hud-clock-row" id="hud-clock-row">
+        <div class="panel clock-panel" id="clock-panel" title="Nhấn để nghỉ ngơi 2 giờ (phím T)">
+          <span class="clock-dt">
+          <span id="hud-day">Ngày 1</span>
+          <span class="sep">•</span>
+          <span id="hud-time">08:00</span>
+          <span id="hud-weather" title="Thời tiết">☀️</span>
+          </span>
+        </div>
+      </div>
+      <div class="zone-pill" id="hud-zone">Quảng trường Cung điện</div>
+      <div id="hud-buffs" class="hud-buffs"></div>
+      <div id="festival-pill" class="festival-pill hidden"></div>
+    </div>
+
+    <!-- Top-right menu buttons -->
+    <div class="hud-top-right">
+      <button class="hud-btn" data-open="restore" title="Nhiệm vụ & Phục hưng (J)"><span>🏰</span><b id="restore-pill">0/5</b></button>
+      <button class="hud-btn" data-open="inventory" title="Túi đồ & Tủ đồ (Tab)"><span>🎒</span><em>Túi đồ</em></button>
+      <button class="hud-btn" data-open="map" title="Bản đồ & Chỉ đường (M)"><span>🗺️</span><em>Bản đồ</em></button>
+      <button class="hud-btn" data-open="garage" title="Gara xe & Bến thuyền (G)"><span>🛞</span><em>Gara</em></button>
+      <button class="hud-btn" id="btn-build" title="Chế độ Trang trí (B)"><span>🛋️</span><em>Decor</em></button>
+      <button class="hud-btn" data-open="journal" title="Sổ tay & Thành tựu (K)"><span>📖</span><em>Sổ tay</em></button>
+      <button class="hud-btn" data-open="settings" title="Cài đặt (Esc)"><span>⚙️</span></button>
+      <button class="hud-btn" id="btn-mute" title="Bật/tắt âm thanh (N)"><span id="mute-icon">🔊</span></button>
+      <button class="hud-btn hud-more-btn" id="btn-more" title="Tiện ích & Biểu cảm" aria-label="Mở thêm tiện ích và biểu cảm" aria-expanded="false"><span>⋯</span></button>
+    </div>
+
+    <!-- Mobile / tablet quick tray (⋯): contextual secondary tools + emotes -->
+    <div id="more-sheet" class="panel more-sheet hidden" role="menu" aria-label="Tiện ích nhanh">
+      <div id="more-tools" class="more-tools"></div>
+      <div id="more-emotes" class="more-emotes"></div>
+    </div>
+
+    <!-- Objective tracker -->
+    <div class="panel tracker-panel" id="tracker-panel">
+      <div class="tracker-title">📌 Mục tiêu hiện tại <button id="tracker-toggle">−</button></div>
+      <div id="tracker-body"></div>
+    </div>
+
+    <!-- Toasts -->
+    <div id="toast-stack"></div>
+
+    <!-- Seed quickbar -->
+    <div id="seed-bar" class="panel seed-bar hidden"></div>
+
+    <!-- Waymark compass -->
+    <div id="waymark-hud" class="panel waymark-hud hidden" title="Nhấn để xóa ghim chỉ đường">
+      <span id="waymark-arrow">➤</span><b id="waymark-text">Điểm ghim</b>
+    </div>
+
+    <!-- Build / decorate bar (B) -->
+    <div id="build-bar" class="panel build-bar hidden"></div>
+
+    <!-- 2.2 Speedometer -->
+    <div id="speedo" class="panel hidden"></div>
+
+    <!-- Context prompt -->
+    <div id="prompt-wrap" class="hidden">
+      <div id="fish-status" class="hidden"></div>
+      <div id="action-prompt" class="panel action-prompt">
+        <kbd>E</kbd><span id="prompt-text">Tương tác</span>
+      </div>
+    </div>
+
+    <!-- Emote bar -->
+    <div class="emote-bar">
+      <button data-emote="laugh"><kbd>Z</kbd> Cười</button>
+      <button data-emote="dance"><kbd>X</kbd> Múa</button>
+      <button data-emote="wave"><kbd>C</kbd> Vẫy</button>
+      <button data-emote="shock"><kbd>V</kbd> Sốc</button>
+      <button id="btn-photo"><kbd>P</kbd> 📷</button>
+    </div>
+
+    <!-- Save indicator -->
+    <div id="save-indicator" class="hidden">💾 Đã lưu</div>
+
+    <!-- Photo mode frame -->
+    <div id="photo-frame" class="hidden">
+      <div class="photo-tip">📷 CHẾ ĐỘ CHỤP ẢNH — Kéo chuột xoay • Cuộn zoom • <b>P</b> thoát</div>
+      <div class="photo-watermark">STICKTOPIA</div>
+      <div class="photo-touch-actions">
+        <button id="photo-save" class="btn btn-primary">📸 Lưu ảnh</button>
+        <button id="photo-exit" class="btn">✕ Thoát</button>
+      </div>
+    </div>
+
+    <!-- Touch controls -->
+    <div id="touch-ui" class="hidden">
+      <div id="joystick"><div id="joystick-knob"></div></div>
+      <div class="touch-actions">
+        <button id="touch-sprint" class="touch-btn small">🏃</button>
+        <button id="touch-horn" class="touch-btn mid" title="Bóp còi">📣</button>
+        <button id="touch-skill" class="touch-btn mid hidden" title="Kỹ năng cần (Q)">✨</button>
+        <button id="touch-jerk" class="touch-btn mid hidden" title="Giật cần đối kháng (Space)">⚡</button>
+        <button id="touch-jump" class="touch-btn mid">⤒</button>
+        <button id="touch-act" class="touch-btn big">E</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= NPC DIALOGUE ======================= -->
+  <div id="dialogue-box" class="panel dialogue-box hidden">
+    <button id="dlg-close" class="dlg-close" title="Đóng hội thoại" aria-label="Đóng hội thoại">✕</button>
+    <div class="dlg-portrait"><canvas id="dlg-canvas" width="150" height="150"></canvas></div>
+    <div class="dlg-content">
+      <div class="dlg-header"><b id="dlg-name">NPC</b><span id="dlg-role"></span></div>
+      <p id="dlg-text"></p>
+      <div id="dlg-actions" class="dlg-actions"></div>
+    </div>
+  </div>
+
+  <!-- ======================= MODAL ======================= -->
+  <div id="modal-backdrop" class="screen-overlay hidden">
+    <div id="modal-panel" class="panel modal-panel">
+      <div class="modal-head">
+        <h2 id="modal-title">Túi đồ</h2>
+        <button id="modal-close" class="btn-close">✕</button>
+      </div>
+      <div id="modal-tabs" class="modal-tabs"></div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script defer src="./assets/game.823b3c5c68.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "Sticktopia 2.3 — Biển Lớn & Hải Đăng",
+  "short_name": "Sticktopia",
+  "description": "Chèo bè & lái thuyền ra Biển Lớn, khám phá 3 đảo, đón thủy triều, thắp sáng Hải Đăng và câu cá đo kg cùng người que 2D trong thế giới 3D sơn tay.",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#241726",
+  "theme_color": "#2f889e",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
