@@ -1,7 +1,7 @@
 {
-  "name": "Sticktopia 2.3 — Biển Lớn & Hải Đăng",
+  "name": "Sticktopia 2.4 — Lễ Hội, Kho Báu & Đời Dân Làng",
   "short_name": "Sticktopia",
-  "description": "Chèo bè & lái thuyền ra Biển Lớn, khám phá 3 đảo, đón thủy triều, thắp sáng Hải Đăng và câu cá đo kg cùng người que 2D trong thế giới 3D sơn tay.",
+  "description": "Đua Cúp Vàng cùng Bóng Ma kỷ lục, thả Hoa Đăng Biển, săn Kho Báu & Bầy Cá Di Cư, giao Đơn Hàng Cảng, mời dân làng ăn tối, nâng cấp Thú cưng Lv5 và ép nhuộm hoa cho trang phục, xe & thuyền.",
   "lang": "vi",
   "start_url": "./index.html",
   "scope": "./",
